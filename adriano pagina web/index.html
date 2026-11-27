@@ -1,3 +1,514 @@
-meu blog tech s
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MotoNext — novidades, testes e tecnologia das motos mais avançadas do mundo.">
+  <title>MotoNext | Blog de motos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #101410;
+      --paper: #f5f4ef;
+      --white: #ffffff;
+      --lime: #bafc3d;
+      --lime-dark: #96cf28;
+      --muted: #6d716a;
+      --line: #dedfd7;
+    }
 
-vou compartilhar conhecimentos sobre tecnologia e programação
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .shell { max-width: 1180px; margin: 0 auto; padding-inline: 24px; }
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: rgba(245, 244, 239, 0.94);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: "Manrope", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+    .brand-mark svg { width: 17px; height: 17px; }
+    nav { display: flex; align-items: center; gap: 34px; }
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #53574f;
+      transition: color .2s;
+    }
+    nav a:hover, nav a.active { color: var(--ink); }
+    .search-button {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .search-button svg { width: 18px; }
+    .menu-button { display: none; border: 0; background: none; cursor: pointer; }
+
+    .hero { padding: 46px 0 54px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .feature {
+      position: relative;
+      min-height: 510px;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+    .feature img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .feature:hover img { transform: scale(1.025); }
+    .feature::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(7, 10, 7, .88));
+    }
+    .feature-content {
+      position: absolute;
+      z-index: 2;
+      left: 34px;
+      right: 34px;
+      bottom: 32px;
+      color: white;
+    }
+    .tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+    .feature h1 {
+      max-width: 520px;
+      margin: 0 0 18px;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(34px, 4vw, 57px);
+      line-height: .98;
+      letter-spacing: -3px;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,.78);
+    }
+    .meta strong { color: white; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .side-stories { display: grid; gap: 20px; }
+    .story-card {
+      position: relative;
+      min-height: 245px;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+    .story-card img { height: 100%; object-fit: cover; }
+    .story-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(8, 10, 8, .82), rgba(8, 10, 8, .05));
+    }
+    .story-copy {
+      position: absolute;
+      z-index: 2;
+      width: 68%;
+      left: 28px;
+      bottom: 24px;
+      color: white;
+    }
+    .story-copy h2 {
+      margin: 0 0 10px;
+      font-family: "Manrope", sans-serif;
+      font-size: 25px;
+      line-height: 1.08;
+      letter-spacing: -1.2px;
+    }
+
+    .latest { padding: 48px 0 70px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 38px;
+      letter-spacing: -2px;
+    }
+    .filters { display: flex; gap: 8px; }
+    .filter {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: #666a62;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .filter.active { border-color: var(--ink); background: var(--ink); color: white; }
+    .articles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .article {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .article:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(20,25,18,.08); }
+    .article-image { position: relative; height: 220px; overflow: hidden; }
+    .article-image img { height: 100%; object-fit: cover; transition: transform .5s; }
+    .article:hover .article-image img { transform: scale(1.04); }
+    .article-image .tag { position: absolute; left: 14px; top: 14px; margin: 0; }
+    .article-body { padding: 20px; }
+    .article-body h3 {
+      min-height: 58px;
+      margin: 0 0 16px;
+      font-family: "Manrope", sans-serif;
+      font-size: 20px;
+      line-height: 1.38;
+      letter-spacing: -.7px;
+    }
+    .article-body .meta { color: var(--muted); justify-content: space-between; }
+    .article-body .avatar { width: 28px; height: 28px; }
+
+    .newsletter {
+      margin-bottom: 70px;
+      padding: 44px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      border-radius: 18px;
+      background: var(--lime);
+    }
+    .newsletter h2 {
+      margin: 0 0 5px;
+      font-family: "Manrope", sans-serif;
+      font-size: 34px;
+      letter-spacing: -2px;
+    }
+    .newsletter p { margin: 0; color: #4a5c2d; }
+    .newsletter-form { display: flex; min-width: 430px; }
+    .newsletter-form input {
+      width: 100%;
+      height: 52px;
+      border: 0;
+      border-radius: 8px 0 0 8px;
+      padding: 0 18px;
+      outline: none;
+    }
+    .newsletter-form button {
+      height: 52px;
+      border: 0;
+      border-radius: 0 8px 8px 0;
+      padding: 0 22px;
+      background: var(--ink);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; }
+    .social { display: flex; gap: 18px; }
+
+    .search-overlay {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: none;
+      place-items: start center;
+      padding-top: 120px;
+      background: rgba(245,244,239,.96);
+    }
+    .search-overlay.open { display: grid; }
+    .search-box { width: min(700px, calc(100% - 48px)); }
+    .search-box input {
+      width: 100%;
+      border: 0;
+      border-bottom: 2px solid var(--ink);
+      background: transparent;
+      padding: 15px 0;
+      font-size: 38px;
+      outline: none;
+    }
+    .close-search { position: absolute; right: 30px; top: 25px; border: 0; background: none; font-size: 28px; cursor: pointer; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      nav.open {
+        position: absolute;
+        z-index: 10;
+        left: 24px;
+        right: 24px;
+        top: 70px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--paper);
+        box-shadow: 0 16px 40px rgba(20,25,18,.12);
+      }
+      nav.open a { padding: 15px 18px; }
+      .menu-button { display: block; font-size: 22px; }
+      .search-button { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .feature { min-height: 480px; }
+      .side-stories { grid-template-columns: 1fr 1fr; }
+      .articles { grid-template-columns: 1fr 1fr; }
+      .newsletter { align-items: flex-start; flex-direction: column; }
+      .newsletter-form { min-width: 100%; }
+    }
+
+    @media (max-width: 620px) {
+      .shell { padding-inline: 16px; }
+      .topbar { height: 68px; }
+      .hero { padding: 22px 0 38px; }
+      .feature { min-height: 440px; }
+      .feature-content { left: 20px; right: 20px; bottom: 22px; }
+      .feature h1 { font-size: 38px; letter-spacing: -2px; }
+      .side-stories { grid-template-columns: 1fr; }
+      .story-card { min-height: 230px; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .filters { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+      .filter { white-space: nowrap; }
+      .articles { grid-template-columns: 1fr; }
+      .article-body h3 { min-height: auto; }
+      .newsletter { margin-bottom: 40px; padding: 30px 22px; }
+      .newsletter h2 { font-size: 28px; }
+      .newsletter-form { flex-direction: column; gap: 8px; }
+      .newsletter-form input, .newsletter-form button { border-radius: 8px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#" aria-label="MotoNext início">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="5" cy="16" r="3"></circle><circle cx="19" cy="16" r="3"></circle>
+          <path d="M5 16l4-8h4l3 8M9 8l4 5h6M13 8l2-3"></path>
+        </svg>
+      </span>
+      MotoNext
+    </a>
+    <nav id="mainNav" aria-label="Navegação principal">
+      <a class="active" href="#">Início</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#testes">Testes</a>
+      <a href="#tecnologia">Tecnologia</a>
+      <a href="#galerias">Galerias</a>
+    </nav>
+    <button class="search-button" id="searchOpen" aria-label="Pesquisar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+    </button>
+    <button class="menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-label="Destaques">
+      <div class="hero-grid">
+        <a class="feature" href="#testes">
+          <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=88" alt="Moto esportiva em estrada aberta">
+          <div class="feature-content">
+            <span class="tag">Primeiro contato</span>
+            <h1>A nova geração das superesportivas chegou</h1>
+            <div class="meta">
+              <img class="avatar" src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=100&q=80" alt="">
+              <span><strong>Lucas Moraes</strong> · 27 nov 2026 · 8 min</span>
+            </div>
+          </div>
+        </a>
+        <div class="side-stories">
+          <a class="story-card" href="#tecnologia">
+            <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=85" alt="Detalhe de motocicleta moderna">
+            <div class="story-copy">
+              <span class="tag">Tecnologia</span>
+              <h2>Como a IA está transformando o controle das motos</h2>
+              <div class="meta">6 min de leitura</div>
+            </div>
+          </a>
+          <a class="story-card" href="#noticias">
+            <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=900&q=85" alt="Moto elétrica em ambiente urbano">
+            <div class="story-copy">
+              <span class="tag">Elétricas</span>
+              <h2>As máquinas elétricas que redefinem a potência</h2>
+              <div class="meta">5 min de leitura</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="latest shell" id="noticias">
+      <div class="section-head">
+        <h2>Últimas matérias</h2>
+        <div class="filters" aria-label="Filtrar matérias">
+          <button class="filter active" data-filter="todos">Todas</button>
+          <button class="filter" data-filter="novidades">Novidades</button>
+          <button class="filter" data-filter="testes">Testes</button>
+          <button class="filter" data-filter="tecnologia">Tecnologia</button>
+        </div>
+      </div>
+
+      <div class="articles">
+        <article class="article" data-category="novidades" id="galerias">
+          <a href="#">
+            <div class="article-image">
+              <img src="https://images.unsplash.com/photo-1525160351830-d407d8a1d91c?auto=format&fit=crop&w=800&q=85" alt="Moto customizada em garagem">
+              <span class="tag">Novidades</span>
+            </div>
+            <div class="article-body">
+              <h3>Streetfighter 2027: mais leve, rápida e conectada</h3>
+              <div class="meta"><span>3 horas atrás</span><span>4 min</span></div>
+            </div>
+          </a>
+        </article>
+        <article class="article" data-category="testes" id="testes">
+          <a href="#">
+            <div class="article-image">
+              <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=85" alt="Moto de aventura em estrada de terra">
+              <span class="tag">Teste</span>
+            </div>
+            <div class="article-body">
+              <h3>Enfrentamos 1.200 km em uma nova big trail</h3>
+              <div class="meta"><span>Ontem</span><span>7 min</span></div>
+            </div>
+          </a>
+        </article>
+        <article class="article" data-category="tecnologia" id="tecnologia">
+          <a href="#">
+            <div class="article-image">
+              <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=85" alt="Detalhe do painel digital de uma motocicleta">
+              <span class="tag">Tecnologia</span>
+            </div>
+            <div class="article-body">
+              <h3>Conheça os sistemas que evitam quedas em curvas</h3>
+              <div class="meta"><span>26 nov</span><span>6 min</span></div>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell">
+      <div class="newsletter">
+        <div>
+          <h2>Receba a próxima geração.</h2>
+          <p>Novidades, testes e tecnologia diretamente no seu e-mail.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" aria-label="Seu e-mail" placeholder="Seu melhor e-mail" required>
+          <button type="submit">Inscrever-se</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="#"><span class="brand-mark">M</span>MotoNext</a>
+      <span>© 2026 MotoNext. Todos os direitos reservados.</span>
+      <div class="social"><a href="#">Instagram</a><a href="#">YouTube</a></div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Pesquisar">
+    <button class="close-search" id="searchClose" aria-label="Fechar pesquisa">×</button>
+    <div class="search-box">
+      <input type="search" placeholder="O que você procura?" id="searchInput">
+    </div>
+  </div>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const mainNav = document.getElementById("mainNav");
+    menuButton.addEventListener("click", () => mainNav.classList.toggle("open"));
+
+    const searchOverlay = document.getElementById("searchOverlay");
+    document.getElementById("searchOpen").addEventListener("click", () => {
+      searchOverlay.classList.add("open");
+      document.getElementById("searchInput").focus();
+    });
+    document.getElementById("searchClose").addEventListener("click", () => searchOverlay.classList.remove("open"));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") searchOverlay.classList.remove("open");
+    });
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".article").forEach(article => {
+          article.style.display = filter === "todos" || article.dataset.category === filter ? "" : "none";
+        });
+      });
+    });
+
+    document.getElementById("newsletterForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector("button");
+      button.textContent = "Inscrito!";
+      button.disabled = true;
+      form.querySelector("input").value = "";
+    });
+  </script>
+</body>
+</html>
